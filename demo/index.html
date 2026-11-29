@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M58 LL · Prueba de impresión</title>
+  <link rel="stylesheet" href="/demo/style.css">
+  <script type="module" src="/demo/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">IMPRESIÓN TÉRMICA · 58 MM</p><h1>Conecta. Prueba. Imprime.</h1><p>Comprobantes desde tu navegador para la M58 LL.</p></div>
+      <span id="status" class="badge" role="status">Sin conexión</span>
+    </header>
+    <div id="compatibility" class="notice" role="status"></div>
+    <section class="connection" aria-labelledby="connection-title">
+      <div><h2 id="connection-title">1. Conectar la impresora</h2><p>Enciende la impresora y emparéjala en Bluetooth de Windows. Al conectar, elige <strong>BlueTooth Printer</strong> o su puerto saliente <strong>COM8</strong> en este equipo.</p></div>
+      <div class="controls">
+        <label>Velocidad del puerto<select id="baud"><option>9600</option><option>4800</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+        <button id="connect" class="primary">Conectar y dar permiso</button>
+        <button id="disconnect" disabled>Desconectar</button>
+      </div>
+      <div class="controls remembered">
+        <label>Permisos guardados<select id="granted" aria-label="Puertos autorizados"><option value="">Ninguno</option></select></label>
+        <button id="refresh">Revisar permisos</button><button id="reconnect" disabled>Conectar al seleccionado</button><button id="forget" disabled>Desconectar y quitar permiso</button>
+      </div>
+      <p class="hint">El navegador solicita permiso al pulsar Conectar. No se conecta ni imprime automáticamente.</p>
+    </section>
+    <div class="workspace">
+      <section class="editor" aria-labelledby="receipt-title">
+        <h2 id="receipt-title">2. Preparar comprobante</h2>
+        <div class="fields"><label>Negocio<input id="business" maxlength="96" value="Mi negocio"></label><label>Comprobante<input id="number" maxlength="48" value="PRUEBA-001"></label><label>Cliente<input id="customer" maxlength="96" value="María Muñoz"></label><label>Moneda<select id="currency"><option>COP</option><option>USD</option><option>EUR</option></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio unitario</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody id="items"></tbody></table></div>
+        <button id="add">+ Agregar producto</button>
+        <label class="footer-field">Mensaje final<input id="footer" maxlength="160" value="¡Gracias por su compra!"></label>
+        <div class="print-options"><label>Modo de impresión<select id="mode"><option value="raster">Imagen · conserva tildes y ñ</option><option value="text">Texto ASCII · más rápido</option></select></label><p class="hint">Imagen usa 384 puntos de ancho. Texto reemplaza las tildes: «María» → «Maria».</p></div>
+        <div class="controls"><button id="print" class="primary" disabled>Imprimir comprobante</button><button id="test" disabled>Imprimir prueba de texto</button></div>
+        <progress id="progress" value="0" max="1" aria-label="Progreso de envío"></progress>
+        <p id="result" role="status" aria-live="polite">Conecta la impresora para comenzar.</p>
+      </section>
+      <aside aria-labelledby="preview-title"><h2 id="preview-title">Vista del comprobante</h2><div class="paper"><pre id="preview"></pre></div><p class="hint">La vista representa el contenido. El resultado depende del modo y del firmware de la impresora.</p></aside>
+    </div>
+    <section class="diagnostics" aria-labelledby="log-title"><div class="log-heading"><h2 id="log-title">Registro de conexión</h2><button id="clear">Limpiar</button></div><pre id="log" role="log" aria-live="polite"></pre><p class="hint">«Enviado» indica entrega al puerto; confirma en el papel que el comprobante salió completo. Si falla a mitad, revisa antes de volver a imprimir.</p></section>
+  </main>
+</body>
+</html>

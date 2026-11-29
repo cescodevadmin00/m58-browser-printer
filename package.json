@@ -1,0 +1,32 @@
+{
+  "name": "m58-browser-printer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Librería ESC/POS para M58 LL mediante Web Serial y Bluetooth SPP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cescodevadmin00/m58-browser-printer.git"
+  },
+  "homepage": "https://github.com/cescodevadmin00/m58-browser-printer#readme",
+  "bugs": {
+    "url": "https://github.com/cescodevadmin00/m58-browser-printer/issues"
+  },
+  "keywords": ["m58", "m58-ll", "thermal-printer", "escpos", "web-serial", "bluetooth", "receipt"],
+  "sideEffects": false,
+  "files": ["src/", "README.md", "AGENTS.md", "docs/INTEGRACION_AGENTES.md", "LICENSE"],
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
